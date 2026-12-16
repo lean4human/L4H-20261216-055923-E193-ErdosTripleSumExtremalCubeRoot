@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "14c90606bfa2820b3cedc9fda1d7780844e75c66f9a55df0032b27ead1b5382a",
       "source": {
-        "revision": "565d614d7e12d1362c004df414de90404361ddcc",
+        "revision": "52db7f1f7287a7c413299aabdf22095220617de6",
         "path": "README.md",
-        "sha256": "d85094390f90005ef1e22d851c9510a7760d1d69cf4ed1fa76a340fde09ebde4",
+        "sha256": "692499b81cb6ce338733bd0365e11d5ea0ca90ce2af1acbebe3808ecce446cc4",
         "authors": [
           "R. C. Bose"
         ],
