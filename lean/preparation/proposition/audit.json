@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N 等于一时区间为单点，等于零时区间为空。增加的零点不影响所问极限。",
+      "clause": "interval",
+      "conclusion": "筛选和最大基数只在该区间的子集中计算，完整保留了原文的上端限制。",
+      "definitions": "Icc 1 N 包含端点一和 N，powerset 枚举该有限区间的每个子集。",
+      "dependencies": "Icc 与有限幂集均来自 Mathlib，原文第 226 页第 10 项的正整数上下文确定区间起点。",
+      "hypotheses": "冻结稿明确 N 为正整数，且 A 的每个元素都来自从一到 N 的区间。",
+      "nonvacuity": "区间幂集至少含空集。N 为正时，对应闭区间还含单元素候选。",
+      "quantifiers": "对每个自然数 N 定义候选域，并在最后以自然数的 atTop 滤子取极限。",
+      "scope_and_credit": "原文承接第 10 项的正整数序列，Bloom 题面明确从一到 N，Green 第一节沿用相同区间。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "由单点构成的候选集中，三项和可以用同一元素三次，每组的多重集相同。",
+      "clause": "three-summands",
+      "conclusion": "两个长度为三的多重集在取任一枚举后给出题面的两组三元组，全部三元组也都给出相应多重集。",
+      "definitions": "多重集记录每个元素的出现次数，基数计入重数，题面中的六个变量分属两组三个位置。",
+      "dependencies": "Mathlib 多重集的基数、成员关系与求和表达冻结稿条件，使用原文及后续 B₃ 定义核对约定。",
+      "hypotheses": "两组各项均属于 A。逐项归属条件允许同一元素在同组多个位置出现。",
+      "nonvacuity": "即使 A 只有一个元素，长度为三且所有项属于 A 的多重集仍然存在。",
+      "quantifiers": "对每个候选 A 全称量化两个多重集，两组基数都由同一个参数 r 约束，主目标取 r 等于三。",
+      "scope_and_credit": "Bose 与 Chowla 印刷第 142 页定理 1 使用非降指标，例 1 明写 repetitions allowed。Green 第 365 页定义也允许重复。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一加一加三与一加二加二同为五并对应不同多重集，所以含一、二、三的集合会被筛除。",
+      "clause": "unique-sums",
+      "conclusion": "每个总和至多有一个加数多重集。题面的置换约定和 Lean 中的相等关系完全对应。",
+      "definitions": "多重集相等要求各加数出现次数一致，交换位置保留同一个多重集。",
+      "dependencies": "Mathlib 的 Multiset.sum 忽略排列、保留重数，等号使用 Multiset ℕ 的相等关系。",
+      "hypotheses": "等和比较的是两组三个自然数相加的结果，前提包含同一候选集的逐项成员条件。",
+      "nonvacuity": "同一多重集的不同排列仍满足结论，真正的碰撞使候选条件失败。",
+      "quantifiers": "每对满足长度和成员条件的多重集都须满足同和蕴含多重集相等。",
+      "scope_and_credit": "Bloom 第 241 题的 trivial coincidences 和 Green 第 365 页的 ordering of the summands 说明了原文互异约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N 为零时最大基数为零，N 为一时最大基数为一，N 为二时两元素的四个三项和互异。",
+      "clause": "maximum-cardinality",
+      "conclusion": "目标中的极值同时约束所有合格子集，并由至少一个合格子集实际达到。",
+      "definitions": "candidates.sup card 在有限候选族上取自然数基数的上确界，候选族非空时该值就是最大值。",
+      "dependencies": "该有限极值定义改写自 Formal Conjectures 固定提交中第 47 至 54 行的 Erdos241.f。",
+      "hypotheses": "合格空集保证候选族非空，任一候选的基数至多为区间的基数 N。",
+      "nonvacuity": "每个正 N 都有单元素可行集，所取极值是实际可达到的有限整数。",
+      "quantifiers": "对每个自然数 N 遍历全部子集，并用全称的同和条件筛出所有合格候选。",
+      "scope_and_credit": "Erdős 印刷第 227 页式（I.10.4）前一段定义的正是最大个数，Green 第一节给出等价的 A(3,1,N)。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "实指数在目标中显式写为三分之一。极值作实数强制转换，未发生自然数整除。",
+      "clause": "unit-leading-constant",
+      "conclusion": "极限一同时要求归一化后的下极限至少为一及上极限至多为一，整项对应式（I.10.4）。",
+      "definitions": "实值渐近等价以最终为正的 N 的实数立方根作比较函数，其比值趋于一。",
+      "dependencies": "该命题使用 Mathlib 的 IsEquivalent 记号，固定 Formal Conjectures 第 64 至 66 行提供同形形式化。",
+      "hypotheses": "立方根在正自然数上为正，N 等于零只涉及有限初段。上下界文献未作为命题的前提。",
+      "nonvacuity": "Bose 与 Chowla 的下界给出下极限至少为一。归一化的上极限是否至多为一仍是该题所问。",
+      "quantifiers": "自然数 N 沿 atTop 取极限。主命题将极值函数的阶数固定为三，未引入其他自由参数。",
+      "scope_and_credit": "Bose 与 Chowla 定理 4 给出下界，Green 定理 17 和 White 推论 1.2 的上界常数大于一。第 147 页式（4.7）之后的猜想覆盖所有 r≥3，式（4.8）写出一般极限。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3b920c4cc1b35491e8bd6624846bf92e094fee774000d82ad2a7f1a9c79549ba",
+  "repository": "lean4human/L4H-20261216-055923-E193-ErdosTripleSumExtremalCubeRoot",
+  "reviewer_operation": "site-review-bQDACKntC0JF1J3FQtzJ0mPoIphZKTQ3SHn8CY3yxc0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős 固定 PDF 的 SHA-256 与登记相符。PDF 第 7 页即印刷第 227 页。原句为“BOSE recently asked me if I can prove analogously to (I. 10.1) and (I. 10.3)”，紧接式（I.10.4）f₃(n) = (1 + o(1))n^(1/3)。印刷第 226 页第 10 项先限定正整数。管理回读第一条的 origin.proposers 为 R. C. Bose，sourceYear 为记载年份 1961，符合原句。[Erdős 第 227 页](https://users.renyi.hu/~p_erdos/1961-22.pdf#page=7)\n\nBose–Chowla 的印刷第 142 页定理 1 及例 1 确认置换和重项约定。第 145 页定理 3(i) 与第 146 至 147 页式（4.0）至（4.6）、定理 4 给出下极限至少为一，管理第二条的 PDF 第 8 页落在定理 4 所在页。该页在式（4.7）后另行提出 r≥3 的上界猜想，式（4.8）给出它将推出的一般阶数极限。后续论文的现有定位对应本题下界，定理 4 未解决 r=3 的上界。[Bose–Chowla 第 147 页](https://web.archive.org/web/20211223101443id_/https://www.e-periodica.ch/cntmng?pid=com-001:1962:37::16#page=8)\n\nGreen 第 365 页第 1 节定义了同一 B₃[1] 极值，PDF 第 14 页即印刷第 378 页的第 6 节定理 17 给出上界常数 (7/2)^(1/3)。White 印刷第 109 页定理 1.1 给出 0.574636066 的下界，页面 corollary1 锚点指向第 110 页推论 1.2，阶数三且表示重数一的上界常数为 (2/0.574636066)^(1/3)，证明见第 119 页第 5 节。二者均大于一，管理第三、四条保留部分结果的普通引文角色。两条引文使用论文题名的文字描述，DOI 与实际版本、卷和页码相符。[Green 定理 17](https://www.impan.pl/shop/publication/transaction/download/product/82571?download.pdf#page=14) [White 推论 1.2](https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/an-optimal-l2-autoconvolution-inequality/8D109D51F271CC78EBDA2C99FB35612D#corollary1)\n\nBloom 第 241 题固定快照的推荐引文写明访问日 2026-12-12，题面与前两段讨论记录三阶原问、单侧界和独立推广，支持该日的 open-as-of。Formal Conjectures 固定提交第 41 至 66 行提供有限极值与主命题，主声明以 sorry 结束，管理第六条采用普通形式化出处。管理回读六条引文均未登记完整书面证明或先前解答。题集标签 erdos-problems、学科标签 additive-combinatorics 与 additive-number-theory、来源 research-paper、题型 open-question 及作者登记均与原题范围相符。[Bloom 第 241 题](https://www.erdosproblems.com/241#content) [Formal Conjectures 固定声明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/241.lean#L41-L66)\n\n固定稿第 27、31、35、39 行的中文题名、题面、假设、来源与管理回读的四项中文值逐字一致。英文第 1、5、9、13 行也逐字对上。KaTeX 0.19.1 严格解析了英文 8 处和中文 9 处公式，核对了极限下标、分数、立方根指数、等号和三处撇号。原发布请求、当前管理回读和冻结 Lean 的字节一致，计算的 SHA-256 等于本轮目标摘要。",
+  "source_digest": "692499b81cb6ce338733bd0365e11d5ea0ca90ce2af1acbebe3808ecce446cc4",
+  "target_id": "proposition"
+}
