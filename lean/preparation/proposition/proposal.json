@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$A\\subseteq\\{1,\\ldots,N\\}$",
+      "id": "interval",
+      "lean_fragment": "(Icc 1 N).powerset.filter",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a,b,c,a^\\prime,b^\\prime,c^\\prime\\in A$",
+      "id": "three-summands",
+      "lean_fragment": "∀ m₁ m₂ : Multiset ℕ,\n      m₁.card = r → m₂.card = r →\n      (∀ x ∈ m₁, x ∈ A) → (∀ x ∈ m₂, x ∈ A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a+b+c=a^\\prime+b^\\prime+c^\\prime$",
+      "id": "unique-sums",
+      "lean_fragment": "m₁.sum = m₂.sum → m₁ = m₂",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$F_3(N)$",
+      "id": "maximum-cardinality",
+      "lean_fragment": "candidates.sup card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\displaystyle\\lim_{N\\to\\infty}\\frac{F_3(N)}{N^{1/3}}=1$",
+      "id": "unit-leading-constant",
+      "lean_fragment": "(fun N ↦ (erdos241MaxSize N 3 : ℝ)) ~[atTop] (fun N ↦ (N : ℝ) ^ ((1 : ℝ) / 3))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-52db7f1f7287a7c413299aabdf22095220617de6",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition states the order-three asymptotic with leading constant one. It takes the maximum over all eligible subsets and uses real asymptotic equivalence as N tends to infinity through the natural numbers.",
+      "credit": "R. C. Bose posed the question recorded by Paul Erdős in 1961. Bose and Chowla established the lower bound with leading constant one and stated a separate conjecture for general orders. Ben Green and Ethan Patrick White established upper bounds. The extremal definition adapts the pinned Formal Conjectures source.",
+      "motivation": "Determine the leading constant for the largest subset of the first N positive integers whose triple sums determine their summands up to permutation, with repeated summands allowed.",
+      "statement": "Let $F_3(N)$ be the maximum size of a set $A$ satisfying the condition below. Is it true that $\\displaystyle\\lim_{N\\to\\infty}\\frac{F_3(N)}{N^{1/3}}=1$?",
+      "title": "Cube-root asymptotic for the maximum size of a three-fold Sidon set (Erdős Problem 241)"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题对所有合格子集取最大基数，将三阶极值转为实值序列，并用自然数趋于无穷时的渐近等价表达首项常数为一。",
+      "credit": "R. C. Bose 提问，保罗·埃尔德什于 1961 年记载。Bose 与 Chowla 证明了首项常数为一的下界，并另行提出一般阶数的猜想。Ben Green 与 Ethan Patrick White 给出了上界。极值定义改写自固定版本的 Formal Conjectures。",
+      "motivation": "在前 N 个正整数中选取尽可能大的集合，允许同一个元素重复相加，并要求各三项和唯一确定加数的多重集。问题询问这一最大基数的渐近首项常数。",
+      "statement": "记满足下述条件的集合 $A$ 的最大基数为 $F_3(N)$。当 $N$ 趋于无穷时，是否有 $\\displaystyle\\lim_{N\\to\\infty}\\frac{F_3(N)}{N^{1/3}}=1$？",
+      "title": "三阶 Sidon 集最大基数的立方根渐近式（埃尔德什第 241 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-055923-E193-ErdosTripleSumExtremalCubeRoot",
+  "review_scope": {
+    "boundary_cases": "N 为零时区间为空。N 为正时有单元素候选。N 趋于无穷时立方根最终为正，零处的值对渐近等价无影响。",
+    "correspondence": {
+      "conclusion": "在自然数 N 趋于无穷时，最大基数与 N 的实数立方根的比值趋于一。",
+      "correspondence": "区间幂集枚举、长度与成员筛选、同和推出多重集相等、有限基数上确界和实值渐近等价分别对应双语题面的实质条件。",
+      "definitions": "候选是从一到 N 的正整数闭区间的子集，三项和用加数多重集表示，极值是合格子集的最大基数。",
+      "hypotheses": "任取两组三个加数，各项均来自同一候选集合，每组允许取同一元素多次。同和时要求两个多重集相等。",
+      "reviewer": "site-review-bQDACKntC0JF1J3FQtzJ0mPoIphZKTQ3SHn8CY3yxc0",
+      "scope": "审核的是 Bose 在（I.10.4）中提出的三阶问题。Bose 与 Chowla 后来在印刷第 147 页式（4.7）后的段落提出一般阶数的上界猜想，并以式（4.8）写出结合已知下界后的一般阶数极限。",
+      "source_statement": "Erdős 1961 年论文第一部分第 10 项，印刷第 227 页，式（I.10.4）及紧邻上文。Bose 询问三项和互异的极值是否为立方根乘以趋于一的因子。"
+    },
+    "dependencies": "固定目标导入 Mathlib，使用 Finset、Multiset 及 Asymptotics。Formal Conjectures 的固定代码是定义和形式化的归功来源，文献中的上下界作为背景证据。",
+    "domains": "N 与候选集合元素属于自然数，闭区间下端为一。极值基数转为实数，立方根用实指数三分之一表示。",
+    "nonvacuity": "每个 N 都有空集候选，每个正 N 还存在满足条件的单元素集。不同多重集可能同和，例如一、一、三与一、二、二。",
+    "preparer": "site-publication-52db7f1f7287a7c413299aabdf22095220617de6",
+    "reviewer": "site-review-bQDACKntC0JF1J3FQtzJ0mPoIphZKTQ3SHn8CY3yxc0",
+    "source_sha256": "692499b81cb6ce338733bd0365e11d5ea0ca90ce2af1acbebe3808ecce446cc4",
+    "target_digest": "14c90606bfa2820b3cedc9fda1d7780844e75c66f9a55df0032b27ead1b5382a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. C. Bose"
+    ],
+    "locator": "Some unsolved problems, printed p. 227, equation (I.10.4).",
+    "path": "README.md",
+    "prior_credit": "Bose and Chowla proved the lower bound with leading constant one. Ben Green and Ethan Patrick White proved upper bounds with larger leading constants.",
+    "revision": "52db7f1f7287a7c413299aabdf22095220617de6",
+    "sha256": "692499b81cb6ce338733bd0365e11d5ea0ca90ce2af1acbebe3808ecce446cc4"
+  },
+  "source_digest": "692499b81cb6ce338733bd0365e11d5ea0ca90ce2af1acbebe3808ecce446cc4",
+  "sources": {
+    "README.md": {
+      "sha256": "692499b81cb6ce338733bd0365e11d5ea0ca90ce2af1acbebe3808ecce446cc4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Finset\nopen scoped Asymptotics\n\n/- The definition of the extremal function is adapted from Erdos241.f in\nFormal Conjectures revision 9bc65daced6ad17f08f3fada894af359ce75c38b.\nCopyright 2026 The Formal Conjectures Authors. Licensed under Apache-2.0.\nhttps://www.apache.org/licenses/LICENSE-2.0 -/\nnoncomputable def erdos241MaxSize (N r : ℕ) : ℕ :=\n  open scoped Classical in\n  let candidates := (Icc 1 N).powerset.filter (fun A ↦\n    ∀ m₁ m₂ : Multiset ℕ,\n      m₁.card = r → m₂.card = r →\n      (∀ x ∈ m₁, x ∈ A) → (∀ x ∈ m₂, x ∈ A) →\n      m₁.sum = m₂.sum → m₁ = m₂)\n  candidates.sup card\n\ndef wishpool_target_prop : Prop :=\n  (fun N ↦ (erdos241MaxSize N 3 : ℝ)) ~[atTop] (fun N ↦ (N : ℝ) ^ ((1 : ℝ) / 3))\n",
+    "state": "preparing",
+    "target_digest": "14c90606bfa2820b3cedc9fda1d7780844e75c66f9a55df0032b27ead1b5382a"
+  },
+  "target_id": "proposition"
+}
