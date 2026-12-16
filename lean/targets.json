@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-055923-E193-ErdosTripleSumExtremalCubeRoot",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "14c90606bfa2820b3cedc9fda1d7780844e75c66f9a55df0032b27ead1b5382a",
+      "source": {
+        "revision": "565d614d7e12d1362c004df414de90404361ddcc",
+        "path": "README.md",
+        "sha256": "d85094390f90005ef1e22d851c9510a7760d1d69cf4ed1fa76a340fde09ebde4",
+        "authors": [
+          "R. C. Bose"
+        ],
+        "locator": "Some unsolved problems, printed p. 227, equation (I.10.4).",
+        "prior_credit": "Bose and Chowla proved the lower bound with leading constant one. Ben Green and Ethan Patrick White proved upper bounds with larger leading constants."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $F_3(N)$ be the maximum size of a set $A$ satisfying the condition below. Is it true that $\\displaystyle\\lim_{N\\to\\infty}\\frac{F_3(N)}{N^{1/3}}=1$?",
+          "title": "Cube-root asymptotic for the maximum size of a three-fold Sidon set (Erdős Problem 241)",
+          "value": "Determines the leading constant for the largest subset of a positive integer interval with unique triple sums up to permutation."
+        },
+        "zh": {
+          "statement": "记满足下述条件的集合 $A$ 的最大基数为 $F_3(N)$。当 $N$ 趋于无穷时，是否有 $\\displaystyle\\lim_{N\\to\\infty}\\frac{F_3(N)}{N^{1/3}}=1$？",
+          "title": "三阶 Sidon 集最大基数的立方根渐近式（埃尔德什第 241 题）",
+          "value": "确定正整数区间中三项和在置换意义下唯一的最大子集的渐近首项常数。"
+        }
+      }
+    }
+  }
 }
