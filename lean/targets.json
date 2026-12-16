@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "14c90606bfa2820b3cedc9fda1d7780844e75c66f9a55df0032b27ead1b5382a",
-      "source": {
-        "revision": "52db7f1f7287a7c413299aabdf22095220617de6",
-        "path": "README.md",
-        "sha256": "692499b81cb6ce338733bd0365e11d5ea0ca90ce2af1acbebe3808ecce446cc4",
-        "authors": [
-          "R. C. Bose"
-        ],
-        "locator": "Some unsolved problems, printed p. 227, equation (I.10.4).",
-        "prior_credit": "Bose and Chowla proved the lower bound with leading constant one. Ben Green and Ethan Patrick White proved upper bounds with larger leading constants."
-      },
       "reading": {
         "en": {
           "statement": "Let $F_3(N)$ be the maximum size of a set $A$ satisfying the condition below. Is it true that $\\displaystyle\\lim_{N\\to\\infty}\\frac{F_3(N)}{N^{1/3}}=1$?",
@@ -35,7 +23,43 @@
           "title": "三阶 Sidon 集最大基数的立方根渐近式（埃尔德什第 241 题）",
           "value": "确定正整数区间中三项和在置换意义下唯一的最大子集的渐近首项常数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "N 为零时区间为空。N 为正时有单元素候选。N 趋于无穷时立方根最终为正，零处的值对渐近等价无影响。",
+        "correspondence": {
+          "conclusion": "在自然数 N 趋于无穷时，最大基数与 N 的实数立方根的比值趋于一。",
+          "correspondence": "区间幂集枚举、长度与成员筛选、同和推出多重集相等、有限基数上确界和实值渐近等价分别对应双语题面的实质条件。",
+          "definitions": "候选是从一到 N 的正整数闭区间的子集，三项和用加数多重集表示，极值是合格子集的最大基数。",
+          "hypotheses": "任取两组三个加数，各项均来自同一候选集合，每组允许取同一元素多次。同和时要求两个多重集相等。",
+          "reviewer": "site-review-bQDACKntC0JF1J3FQtzJ0mPoIphZKTQ3SHn8CY3yxc0",
+          "scope": "审核的是 Bose 在（I.10.4）中提出的三阶问题。Bose 与 Chowla 后来在印刷第 147 页式（4.7）后的段落提出一般阶数的上界猜想，并以式（4.8）写出结合已知下界后的一般阶数极限。",
+          "source_statement": "Erdős 1961 年论文第一部分第 10 项，印刷第 227 页，式（I.10.4）及紧邻上文。Bose 询问三项和互异的极值是否为立方根乘以趋于一的因子。"
+        },
+        "dependencies": "固定目标导入 Mathlib，使用 Finset、Multiset 及 Asymptotics。Formal Conjectures 的固定代码是定义和形式化的归功来源，文献中的上下界作为背景证据。",
+        "domains": "N 与候选集合元素属于自然数，闭区间下端为一。极值基数转为实数，立方根用实指数三分之一表示。",
+        "evidence": {
+          "audit_sha256": "4d03eb8e0b0ed2e9a324cc39638ff26fb56f5c7c6d63e2d8c97a2fa9cf7ad082",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3b920c4cc1b35491e8bd6624846bf92e094fee774000d82ad2a7f1a9c79549ba"
+        },
+        "nonvacuity": "每个 N 都有空集候选，每个正 N 还存在满足条件的单元素集。不同多重集可能同和，例如一、一、三与一、二、二。",
+        "preparer": "site-publication-52db7f1f7287a7c413299aabdf22095220617de6",
+        "reviewer": "site-review-bQDACKntC0JF1J3FQtzJ0mPoIphZKTQ3SHn8CY3yxc0",
+        "source_sha256": "692499b81cb6ce338733bd0365e11d5ea0ca90ce2af1acbebe3808ecce446cc4",
+        "target_digest": "14c90606bfa2820b3cedc9fda1d7780844e75c66f9a55df0032b27ead1b5382a"
+      },
+      "source": {
+        "authors": [
+          "R. C. Bose"
+        ],
+        "locator": "Some unsolved problems, printed p. 227, equation (I.10.4).",
+        "path": "README.md",
+        "prior_credit": "Bose and Chowla proved the lower bound with leading constant one. Ben Green and Ethan Patrick White proved upper bounds with larger leading constants.",
+        "revision": "52db7f1f7287a7c413299aabdf22095220617de6",
+        "sha256": "692499b81cb6ce338733bd0365e11d5ea0ca90ce2af1acbebe3808ecce446cc4"
+      },
+      "state": "ready",
+      "target_digest": "14c90606bfa2820b3cedc9fda1d7780844e75c66f9a55df0032b27ead1b5382a"
     }
   }
 }
